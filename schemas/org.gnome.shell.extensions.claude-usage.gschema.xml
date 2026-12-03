@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.claude-usage" path="/org/gnome/shell/extensions/claude-usage/">
+    <key name="refresh-interval" type="i">
+      <range min="1" max="1440"/>
+      <default>5</default>
+      <summary>Refresh interval</summary>
+      <description>Minutes between usage updates</description>
+    </key>
+  </schema>
+</schemalist>

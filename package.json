@@ -1,0 +1,29 @@
+{
+  "name": "claude-usage-extension",
+  "version": "0.0.0",
+  "description": "GNOME Shell extension that shows Claude usage limits",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wardenbug/claude-usage-extension.git"
+  },
+  "author": "Wardenbug",
+  "license": "GPL-2.0-or-later",
+  "bugs": {
+    "url": "https://github.com/Wardenbug/claude-usage-extension/issues"
+  },
+  "homepage": "https://github.com/Wardenbug/claude-usage-extension#readme",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@girs/gjs": "^5.6.0",
+    "@girs/gnome-shell": "^51.0.1",
+    "@girs/soup-3.0": "^5.6.0"
+  }
+}

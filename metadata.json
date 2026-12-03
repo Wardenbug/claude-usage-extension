@@ -1,0 +1,14 @@
+{
+    "name": "Claude Usage",
+    "description": "Shows your Claude plan usage limits in the GNOME top bar.\n\nUnofficial: not affiliated with or endorsed by Anthropic.\n\nPrivacy: reads the login token that Claude Code stores in ~/.claude/.credentials.json and sends it only to api.anthropic.com to fetch your usage. Nothing else is read, stored or sent.\n\nUses an undocumented Anthropic endpoint, so it may stop working if Anthropic changes it.",
+    "uuid": "claude-usage@wardenbug.github.io",
+    "url": "https://github.com/Wardenbug/claude-usage-extension",
+    "settings-schema": "org.gnome.shell.extensions.claude-usage",
+    "shell-version": [
+        "45",
+        "46",
+        "47",
+        "48",
+        "49"
+    ]
+}
