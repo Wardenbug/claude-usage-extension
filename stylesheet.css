@@ -1,0 +1,64 @@
+/* Usage limit */
+
+.claude-usage-limit-title {
+	font-size: 16px;
+	font-weight: bold;
+}
+
+.claude-usage-percent {
+	margin-left: 20px;
+}
+
+/* Progress bar: severity (normal / warning / critical) comes from the API */
+
+.claude-usage-bar {
+	width: 200px;
+	height: 8px;
+	border-radius: 999px;
+}
+
+.claude-usage-bar.normal   { background-color: rgba(37, 125, 224, 0.12); }
+.claude-usage-bar.warning  { background-color: rgba(251, 179, 21, 0.08); }
+.claude-usage-bar.critical { background-color: rgba(220, 60, 61, 0.2); }
+
+.claude-usage-bar-fill {
+	border-radius: 3px;
+}
+
+.claude-usage-bar-fill.normal   { background-color: #257de0; }
+.claude-usage-bar-fill.warning  { background-color: #fbb315; }
+.claude-usage-bar-fill.critical { background-color: #dc3c3d; }
+
+/* Panel: current session percent next to the icon */
+
+.claude-usage-panel-percent {
+	font-weight: bold;
+}
+
+.claude-usage-panel-percent.warning  { color: #fbb315; }
+.claude-usage-panel-percent.critical { color: #dc3c3d; }
+
+/* Error */
+
+.claude-usage-error-icon {
+	icon-size: 24px;
+	color: #dc3c3d;
+	margin-right: 12px;
+}
+
+.claude-usage-error-title {
+	font-weight: bold;
+}
+
+.claude-usage-error-hint {
+	font-size: 0.9em;
+	max-width: 260px;
+}
+
+/* Footer */
+
+.claude-usage-refresh {
+	padding: 4px;
+	min-height: 0;
+	min-width: 0;
+}
