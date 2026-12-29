@@ -1,7 +1,7 @@
 {
   "name": "claude-usage-extension",
   "version": "0.0.0",
-  "description": "GNOME Shell extension that shows Claude usage limits",
+  "description": "GNOME Shell extension that shows Claude and Codex usage limits",
   "type": "module",
   "private": true,
   "repository": {

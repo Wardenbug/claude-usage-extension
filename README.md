@@ -1,33 +1,31 @@
-# Claude Usage
+# AI Usage Monitor
 
-> **Unofficial.** This project is not affiliated with, endorsed by, or sponsored by Anthropic. Claude is a trademark of Anthropic, PBC.
+Click **AI** in the GNOME top bar to see how much of each Claude and Codex limit you’ve used and when it resets. The percentage beside the icon shows Claude session usage.
 
-A GNOME Shell extension that shows your Claude plan usage in the top bar.
+## Set up your accounts
 
-![The Claude Usage menu open from the top bar, showing session and weekly usage bars](screenshot.png)
+Open **Preferences → General → Providers** to switch Claude Code and Codex on or off independently. Both are on by default. Turning a provider off hides its section and stops its requests immediately. Turning Claude Code off also hides the top-bar percentage and pauses automatic refresh.
 
-Click the panel icon to open a menu. For each usage limit (for example the session and weekly limits), it shows:
+| Provider | Sign in | When usage refreshes |
+| --- | --- | --- |
+| [Claude Code](https://claude.com/claude-code) | Run `claude`, then `/login` | On startup and every 5 minutes by default. Change the interval in Preferences. |
+| Codex CLI | Run `codex login` and sign in with ChatGPT | Each time you open the menu. The extension starts and stops the app server for you. |
 
-- a progress bar with the percentage used
-- when the limit resets
+Click **Refresh** to update enabled providers immediately.
 
-It reads the OAuth token that [Claude Code](https://claude.com/claude-code) stores in `~/.claude/.credentials.json` and sends it to the Anthropic usage API. If the token is missing, expired or corrupted, the menu tells you how to fix it.
+- **Codex missing from the menu?** Check that GNOME Shell can find `codex` on its `PATH` or at `/home/linuxbrew/.linuxbrew/bin/codex`.
+- **Using only Codex?** Turn off Claude Code to hide its sign-in prompt.
 
-**Privacy:** the token is sent only to `api.anthropic.com`, to fetch your usage. The extension reads nothing else, stores nothing and sends nothing anywhere else.
+## Privacy
 
-**Heads-up:** the usage endpoint (`/api/oauth/usage`) isn't a documented public API. Anthropic can change it at any time, which may break the extension until it's updated.
+- **Claude** — The extension reads the OAuth token from `~/.claude/.credentials.json` and sends it only to `api.anthropic.com`. Anthropic’s `/api/oauth/usage` endpoint is undocumented and may change.
+- **Codex** — The extension asks a local `codex app-server` for account limits. The CLI handles authentication and contacts OpenAI. The extension stops the server after the request finishes or times out after 10 seconds.
 
-## Requirements
+The extension does not save usage data. This independent project is unaffiliated with Anthropic and OpenAI.
 
-- GNOME Shell 45–49
-- Claude Code installed and logged in (`claude`, then `/login`), so `~/.claude/.credentials.json` exists
-- To build:
-  - Node.js and npm
-  - `make`
-  - `zip`
-  - `glib-compile-schemas` (from the `libglib2.0-bin` package on Debian/Ubuntu)
+## Build and install
 
-## Build
+Requires GNOME Shell 45–49. To build from source, install Node.js, npm, `make`, `zip`, and `glib-compile-schemas` (part of `libglib2.0-bin` on Debian and Ubuntu).
 
 ```sh
 make pack       # installs npm deps, compiles TypeScript, creates claude-usage.zip
@@ -41,7 +39,7 @@ After `make install`, log out and back in. On X11 you can press `Alt+F2` and typ
 gnome-extensions enable claude-usage@wardenbug.github.io
 ```
 
-## Test
+## Run in a nested GNOME Shell
 
 Run the extension in a nested GNOME Shell so a crash doesn't take down your session:
 
@@ -63,7 +61,7 @@ Watch the logs in another terminal:
 journalctl -f -o cat /usr/bin/gnome-shell
 ```
 
-To check the error messages, temporarily rename `~/.claude/.credentials.json` and reopen the menu.
+Check that each provider shows its own sync time below its bars. Reopen the menu in the next minute, before the next Claude refresh. Only the Codex time should change. Click **Refresh** to update both enabled providers. Turn both off and verify the menu points you to Preferences.
 
 ## License
 

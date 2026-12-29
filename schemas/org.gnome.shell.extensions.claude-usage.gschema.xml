@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <schemalist>
   <schema id="org.gnome.shell.extensions.claude-usage" path="/org/gnome/shell/extensions/claude-usage/">
+    <key name="claude-enabled" type="b">
+      <default>true</default>
+      <summary>Show Claude Code usage</summary>
+    </key>
+    <key name="codex-enabled" type="b">
+      <default>true</default>
+      <summary>Show Codex usage</summary>
+    </key>
     <key name="refresh-interval" type="i">
       <range min="1" max="1440"/>
       <default>5</default>
