@@ -2,7 +2,7 @@
     "name": "AI Usage Monitor",
     "description": "Shows Claude and Codex usage limits in the GNOME top bar menu.\n\nUnofficial: not affiliated with or endorsed by Anthropic.\n\nPrivacy: reads the login token that Claude Code stores in ~/.claude/.credentials.json and sends it only to api.anthropic.com to fetch your usage. When available, Codex CLI fetches limits from OpenAI using its own login on menu open or manual refresh.\n\nUses an undocumented Anthropic endpoint, so it may stop working if Anthropic changes it.",
     "uuid": "claude-usage@wardenbug.github.io",
-    "url": "https://github.com/Wardenbug/claude-usage-extension",
+    "url": "https://github.com/Wardenbug/ai-usage-monitor",
     "settings-schema": "org.gnome.shell.extensions.claude-usage",
     "shell-version": [
         "45",

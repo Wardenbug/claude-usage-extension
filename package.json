@@ -1,19 +1,19 @@
 {
-  "name": "claude-usage-extension",
+  "name": "ai-usage-monitor",
   "version": "0.0.0",
   "description": "GNOME Shell extension that shows Claude and Codex usage limits",
   "type": "module",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Wardenbug/claude-usage-extension.git"
+    "url": "git+https://github.com/Wardenbug/ai-usage-monitor.git"
   },
   "author": "Wardenbug",
   "license": "GPL-2.0-or-later",
   "bugs": {
-    "url": "https://github.com/Wardenbug/claude-usage-extension/issues"
+    "url": "https://github.com/Wardenbug/ai-usage-monitor/issues"
   },
-  "homepage": "https://github.com/Wardenbug/claude-usage-extension#readme",
+  "homepage": "https://github.com/Wardenbug/ai-usage-monitor#readme",
   "sideEffects": false,
   "scripts": {
     "build": "tsc"
